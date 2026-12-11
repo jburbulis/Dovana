@@ -125,7 +125,7 @@ body.ticketMode .player>:not(.ticket){display:none}
                 <h2>Ką veikiame?</h2>
                 <p>Pasirinkimas tik vienas! Rinkis atsakingai!</p>
                 <div class="choices">
-                    <button class="primary" data-choice="taste">Paragauti kartu</button>
+                    <button data-choice="taste">Paragauti kartu</button>
                     <button data-choice="see">Tai, ką nori pamatyti</button>
                     <button data-choice="home">Ramus vakaras tik mums</button>
                 </div>
@@ -141,7 +141,6 @@ body.ticketMode .player>:not(.ticket){display:none}
                     <ul class="ideas" id="ideas"></ul>
                     <div class="choices">
                         <button class="primary" id="openTicket">🎫 Noriu šios dovanos!</button>
-                        <button id="restart">Žiūrėti iš naujo</button>
                     </div>
                 </div>
             </div>
@@ -319,7 +318,6 @@ function restart() {
 
 document.querySelectorAll('[data-choice]').forEach(btn => btn.addEventListener('click', () => choose(btn.dataset.choice)));
 $('openTicket').addEventListener('click', openTicket);
-$('restart').addEventListener('click', restart);
 restart();
 </script>
 </body>
