@@ -55,6 +55,10 @@ body.ticketMode .player>:not(.ticket){display:none}
 .ticket{position:absolute;inset:0;z-index:7;display:flex;align-items:center;justify-content:center;container-type:size}
 .ticketWrap{position:relative;container-type:inline-size;width:min(100cqw,calc(100cqh * 828 / 788))}
 .ticketWrap img{display:block;width:100%;height:auto}
+.ticketLoading{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;color:#e6ecf5;font-size:18px;text-align:center}
+.spinner{width:52px;height:52px;border-radius:50%;border:5px solid #ffffff33;border-top-color:#ffd27a;animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.used{position:absolute;inset:0;z-index:8;display:flex;align-items:center;justify-content:center;padding:24px;text-align:center;color:#e6ecf5;font-size:20px;background:#0b1020}
 .ticketEyebrow{position:absolute;left:7.73%;top:60.9%;font-family:Arial,sans-serif;font-size:2.66cqw;line-height:1;letter-spacing:.36cqw;text-transform:uppercase;white-space:nowrap;color:#c8623a;animation:fadeIn .6s ease both}
 @keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 .ideas{list-style:none;padding:0;margin:0 0 18px;display:grid;gap:6px}
@@ -146,12 +150,14 @@ body.ticketMode .player>:not(.ticket){display:none}
             </div>
         </div>
         <div class="ticket hidden" id="ticket">
-            <div class="ticketWrap">
+                    <div class="ticketLoading hidden" id="ticketLoading"><div class="spinner"></div><div>Perkama dovana…</div></div>
+            <div class="ticketWrap" id="ticketWrap">
                 <img id="ticketImg" alt="Kelionės bilietas">
                 <div class="ticketEyebrow hidden" id="ticketEyebrow">Tavo skrydžio bilietas į Kiprą</div>
             </div>
         </div>
-        <div class="progress">
+        <div class="used hidden" id="used"><p>Dovana jau gavai</p></div>
+                <div class="progress">
             <div class="bar" id="bar"></div>
         </div>
     </div>
@@ -304,12 +310,18 @@ function renderTicket() {
     });
 }
 function openTicket() {
+    localStorage.setItem('dovanaOpened', '1');
     $('result').classList.add('hidden');
     $('ticket').classList.remove('hidden');
-    $('ticketEyebrow').classList.add('hidden');
+    $('ticketWrap').classList.add('hidden');
+    $('ticketLoading').classList.remove('hidden');
     document.body.classList.add('ticketMode');
-    setTimeout(() => $('ticketEyebrow').classList.remove('hidden'), 4000);
     renderTicket().then(href => { $('ticketImg').src = href; });
+    setTimeout(() => {
+        $('ticketLoading').classList.add('hidden');
+        $('ticketWrap').classList.remove('hidden');
+        setTimeout(() => $('ticketEyebrow').classList.remove('hidden'), 5000);
+    }, 12000);
 }
 
 function restart() {
@@ -318,7 +330,12 @@ function restart() {
 
 document.querySelectorAll('[data-choice]').forEach(btn => btn.addEventListener('click', () => choose(btn.dataset.choice)));
 $('openTicket').addEventListener('click', openTicket);
-restart();
+if (localStorage.getItem('dovanaOpened')) {
+    document.querySelectorAll('.player > *:not(#used)').forEach(e => e.classList.add('hidden'));
+    $('used').classList.remove('hidden');
+} else {
+    restart();
+}
 </script>
 </body>
 </html>
