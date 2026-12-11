@@ -308,7 +308,7 @@ function openTicket() {
     $('ticket').classList.remove('hidden');
     $('ticketEyebrow').classList.add('hidden');
     document.body.classList.add('ticketMode');
-    setTimeout(() => $('ticketEyebrow').classList.remove('hidden'), 5000);
+    setTimeout(() => $('ticketEyebrow').classList.remove('hidden'), 4000);
     renderTicket().then(href => { $('ticketImg').src = href; });
 }
 
