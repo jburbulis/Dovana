@@ -248,9 +248,9 @@ const CYPRUS_SVG = '<defs><linearGradient id="tsky" x2="0" y2="1"><stop offset="
 
 // Bilieto tekstai – įrašomi atskirai kiekvienam pasirinkimui
 const TICKETS = {
- taste:{title:'SKONIŲ VAKARAS',text:'Jis bus kitoks, nes mes skonius atrasim neįprastoje vietoje...'},
-    see: { title:'TU PAMATYSI',text:'Miestą, šurmulį ir kartu ramybę...'},
- home:{title:'VAKARAS TIK MUMS',text:'Vakaras skirtas tik mums dviese. Tiksliau ne vakaras, o vakarai...'}
+ taste:{title:'SKONIŲ VAKARAS',text:'Jis bus kitoks, nes mes skonius atrasim neįprastoje vietoje...',delay:5000},
+    see: { title:'TU PAMATYSI',text:'Miestą, šurmulį ir kartu ramybę...',delay:4000},
+ home:{title:'VAKARAS TIK MUMS',text:'Vakaras skirtas tik mums dviese. Tiksliau ne vakaras, o vakarai...',delay:6000}
 };
 
 function wrapLines(text, max) {
@@ -320,7 +320,7 @@ function openTicket() {
     setTimeout(() => {
         $('ticketLoading').classList.add('hidden');
         $('ticketWrap').classList.remove('hidden');
-        setTimeout(() => $('ticketEyebrow').classList.remove('hidden'), 5000);
+        setTimeout(() => $('ticketEyebrow').classList.remove('hidden'), TICKETS[branch].delay);
     }, 12000);
 }
 
