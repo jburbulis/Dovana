@@ -330,6 +330,7 @@ function restart() {
 
 document.querySelectorAll('[data-choice]').forEach(btn => btn.addEventListener('click', () => choose(btn.dataset.choice)));
 $('openTicket').addEventListener('click', openTicket);
+if (new URLSearchParams(location.search).has('reset')) localStorage.removeItem('dovanaOpened');
 if (localStorage.getItem('dovanaOpened')) {
     document.querySelectorAll('.player > *:not(#used)').forEach(e => e.classList.add('hidden'));
     $('used').classList.remove('hidden');
